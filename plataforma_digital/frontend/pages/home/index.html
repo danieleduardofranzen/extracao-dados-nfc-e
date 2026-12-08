@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <link href="../../global/global.index.css" rel="stylesheet" />
+    <link href="./index.css" rel="stylesheet" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home</title>
+  </head>
+  <body>
+    <div id="home-content">
+      <section class="section_search">
+        <div class="input_wrapper">
+          <span class="material-symbols-outlined search_icon">search</span>
+          <input
+            type="search"
+            id="page-input"
+            placeholder="Buscar produtos..."
+          />
+        </div>
+        <span
+          class="material-symbols-outlined barcode"
+          onclick="gotoBarcodePage()"
+          >barcode</span
+        >
+      </section>
+
+      <b>
+        Não exigimos CPF na nota. Pode usá-la normalmente, pois coletamos apenas
+        os dados dos produtos para ajudar a comunidade, preservando sua
+        privacidade.
+      </b>
+
+      <section class="section_scan" onclick="gotoQrcodePage()">
+        <span class="material-symbols-outlined qr_code_scanner"
+          >qr_code_scanner</span
+        >
+        <button>Enviar nota fiscal</button>
+      </section>
+      <section class="section_credits">
+        <p id="user-credits"></p>
+      </section>
+    </div>
+    <script src="../../global/global.index.js"></script>
+    <script>
+      globalShowBody(0); //Mostrar o body
+
+      async function loadMyCredits() {
+        const element = document.getElementById("user-credits");
+        if (!element) {
+          throw new Error("user-credits is null");
+        }
+        element.innerText = `Seus créditos: ${await globalPlatformMyCredits()}`;
+      }
+      loadMyCredits();
+
+      //
+      //
+      //
+      function gotoBarcodePage() {
+        window.location.href = "../barcodeCam/index.html";
+      }
+      //
+      //
+      //
+      function gotoQrcodePage() {
+        window.location.href = "../qrcodeCam/index.html";
+      }
+
+      //
+      //
+      //
+      function gotoSearchPage(filter) {
+        window.location.href = `../search/index.html?filter=${filter}`;
+      }
+
+      const pageInput = document.getElementById("page-input");
+      pageInput.addEventListener("keypress", (e) => {
+        if (e.key === "Enter" && pageInput.value) {
+          window.location.href = `../search/index.html?filter=${pageInput.value}`;
+        }
+      });
+    </script>
+  </body>
+</html>

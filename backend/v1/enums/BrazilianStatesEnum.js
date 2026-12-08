@@ -1,0 +1,31 @@
+const BrazilianStatesEnum = Object.freeze({
+	PR: "PR",
+	SP: "SP",
+	RJ: "RJ",
+	RS: "RS",
+	SC: "SC",
+	MG: "MG",
+	ES: "ES",
+	BA: "BA",
+	GO: "GO",
+	MT: "MT",
+	MS: "MS",
+	DF: "DF",
+	AM: "AM",
+	PA: "PA",
+	CE: "CE",
+	PE: "PE",
+	PB: "PB",
+	RN: "RN",
+	AL: "AL",
+	SE: "SE",
+	PI: "PI",
+	MA: "MA",
+	TO: "TO",
+	RO: "RO",
+	AC: "AC",
+	AP: "AP",
+	RR: "RR"
+});
+
+module.exports = BrazilianStatesEnum;

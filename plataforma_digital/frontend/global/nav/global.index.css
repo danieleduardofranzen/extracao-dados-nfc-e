@@ -1,0 +1,27 @@
+#nav-template {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px;
+
+  width: 100%;
+  position: sticky;
+  top: 0px;
+
+  box-shadow: var(--box_shadow_1);
+  background-color: #fff;
+
+  max-width: var(--max_width);
+  justify-self: center;
+  margin: auto;
+
+  user-select: none;
+}
+#nav-template > span {
+  color: var(--color_1);
+  cursor: pointer;
+}
+#nav-template > p {
+  font-size: var(--font_1);
+  color: var(--color_3);
+}

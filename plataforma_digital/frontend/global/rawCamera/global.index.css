@@ -1,0 +1,10 @@
+#raw-camera-template {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+#raw-camera-template-video {
+  width: 100%;
+}

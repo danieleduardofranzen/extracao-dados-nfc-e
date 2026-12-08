@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <link href="../../global/global.index.css" rel="stylesheet" />
+    <link href="./index.css" rel="stylesheet" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PictureCam</title>
+  </head>
+  <body>
+    <div id="nav-template"></div>
+    <div id="modal-template"></div>
+    <div id="loader-template"></div>
+
+    <div class="picture-cam-content">
+      <div id="raw-camera-template"></div>
+      <span
+        class="material-symbols-outlined add_a_photo"
+        onclick="takePicture()"
+      >
+        add_a_photo
+      </span>
+    </div>
+
+    <script src="../../global/rawCamera/global.index.js"></script>
+    <script src="../../global/modal/global.index.js"></script>
+    <script src="../../global/loader/global.index.js"></script>
+    <script src="../../global/nav/global.index.js"></script>
+    <script src="../../global/global.index.js"></script>
+
+    <script>
+      const templates = [
+        {
+          htmlUrl: "../../global/nav/global.index.html",
+          targetId: "nav-template",
+          onLoad: () => globalNavSetTitle("Tire uma foto da nota"),
+        },
+        {
+          htmlUrl: "../../global/rawCamera/global.index.html",
+          targetId: "raw-camera-template",
+          onLoad: () => globalStartCamera(),
+        },
+        {
+          htmlUrl: "../../global/modal/global.index.html",
+          targetId: "modal-template",
+          onLoad: () => globalStartCamera(),
+        },
+        {
+          htmlUrl: "../../global/loader/global.index.html",
+          targetId: "loader-template",
+          onLoad: () => {},
+        },
+      ];
+
+      const params = new URLSearchParams(window.location.search);
+      const uuid = params.get("uuid");
+
+      //
+      //
+      //
+      async function loadAll() {
+        await Promise.all(templates.map((t) => globalLoadTemplate(t)));
+        globalShowBody(templates.length);
+
+        if (!uuid) {
+          globalOpenModal({
+            title: "Informativo",
+            text: "Ocorreu um erro: UUID não encontrado na URL",
+            onDeny: () => backPage(),
+            showDenyButton: false,
+            onAccept: () => backPage(),
+          });
+        }
+      }
+      loadAll();
+
+      //
+      //
+      //
+      async function takePicture() {
+        const base64 = globalTakePicture();
+        let message;
+        let modalCallback;
+
+        try {
+          globalOpenLoader();
+          const response = await globalEnrichNfce(uuid, base64);
+          message = response.message;
+          modalCallback = sucessProcess;
+        } catch (error) {
+          message = error.message;
+          modalCallback = backPage;
+        } finally {
+          globalCloseLoader();
+        }
+
+        globalOpenModal({
+          title: "Informativo",
+          text: message,
+          onDeny: () => modalCallback(),
+          showDenyButton: false,
+          onAccept: () => modalCallback(),
+        });
+      }
+
+      //
+      //
+      //
+      async function sucessProcess() {
+        // aqui pode ser realizado  a comunicação com o backend da plataforma digital
+        // passando o uuid da nota, dai com isso ela faz o processo de verificar o processo
+        // e em caso de sucesso ela pode dar algum mimo para o usuário como créditos.
+
+        // Emulando a ação de verificação do processo na plataforma digital
+
+        let message;
+
+        try {
+          globalOpenLoader();
+          const response = await globalPlatformRedeemGift(uuid);
+          message = response.message;
+        } catch (error) {
+          message = error.message;
+        } finally {
+          globalCloseLoader();
+        }
+
+        globalOpenModal({
+          title: "Informativo",
+          text: message,
+          onDeny: () => backToHome(),
+          showDenyButton: false,
+          onAccept: () => backToHome(),
+        });
+      }
+
+      //
+      //
+      //
+      function backPage() {
+        window.history.back();
+      }
+
+      //
+      //
+      //
+      function backToHome() {
+        window.location.href = `../home/index.html`;
+      }
+    </script>
+  </body>
+</html>

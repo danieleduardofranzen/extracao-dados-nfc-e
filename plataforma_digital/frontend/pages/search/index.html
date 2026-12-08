@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <link href="../../global/global.index.css" rel="stylesheet" />
+    <link href="./index.css" rel="stylesheet" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Search</title>
+  </head>
+  <body>
+    <div id="nav-template"></div>
+    <div id="modal-template"></div>
+    <div id="search-content">
+      <div id="loader-template"></div>
+      <ul id="search-list"></ul>
+      <footer>
+        <span class="material-symbols-outlined" id="prev-page"
+          >chevron_backward</span
+        >
+        <input type="number" id="page-input" value="1" min="1" />
+        <span class="material-symbols-outlined" id="next-page"
+          >chevron_forward</span
+        >
+      </footer>
+    </div>
+
+    <script src="../../global/modal/global.index.js"></script>
+    <script src="../../global/loader/global.index.js"></script>
+    <script src="../../global/nav/global.index.js"></script>
+    <script src="../../global/global.index.js"></script>
+
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      const filter = params.get("filter");
+
+      const pageInput = document.getElementById("page-input");
+      const btnPrev = document.getElementById("prev-page");
+      const btnNext = document.getElementById("next-page");
+
+      const templates = [
+        {
+          htmlUrl: "../../global/nav/global.index.html",
+          targetId: "nav-template",
+          onLoad: () => globalNavSetTitle(`${filter || "Busca"}`),
+        },
+        {
+          htmlUrl: "../../global/loader/global.index.html",
+          targetId: "loader-template",
+          onLoad: () => {},
+        },
+        {
+          htmlUrl: "../../global/modal/global.index.html",
+          targetId: "modal-template",
+          onLoad: () => {},
+        },
+      ];
+
+      async function fetchAndRender() {
+        const currentPage = pageInput.value;
+
+        // Chamada para a sua função global de API
+        let loaderActive = true;
+        const loaderStartDelay = 500;
+        setTimeout(() => {
+          if (loaderActive) globalOpenLoader();
+        }, loaderStartDelay);
+        try {
+          const products = await globalGetProducts({
+            uf: "PR", // fixo para demo
+            city: "TOLEDO", // fixo para demo
+            filter: filter,
+            page: currentPage,
+          });
+
+          renderProducts(products);
+          window.scrollTo(0, 0); // Volta para o topo ao mudar de página
+        } catch (error) {
+          globalOpenModal({
+            title: "Informativo",
+            text: error,
+            onDeny: () => backPage(),
+            showDenyButton: false,
+            onAccept: () => backPage(),
+          });
+          console.error("Erro ao buscar produtos:", error);
+        } finally {
+          loaderActive = false;
+          globalCloseLoader();
+          setTimeout(() => {
+            globalCloseLoader();
+          }, loaderStartDelay);
+        }
+      }
+
+      async function loadAll() {
+        await Promise.all(templates.map((t) => globalLoadTemplate(t)));
+        globalShowBody(templates.length);
+
+        if (!filter) {
+          backPage();
+          return;
+        }
+
+        // Carregamento inicial dos dados
+        await fetchAndRender();
+      }
+
+      loadAll();
+
+      // Eventos do Footer (Paginação)
+      btnPrev.addEventListener("click", () => {
+        if (parseInt(pageInput.value) > 1) {
+          pageInput.value = parseInt(pageInput.value) - 1;
+          fetchAndRender();
+        }
+      });
+
+      btnNext.addEventListener("click", () => {
+        pageInput.value = parseInt(pageInput.value) + 1;
+        fetchAndRender();
+      });
+
+      pageInput.addEventListener("keypress", (e) => {
+        if (e.key === "Enter") {
+          if (parseInt(pageInput.value) < 1) pageInput.value = 1;
+          fetchAndRender();
+        }
+      });
+
+      function renderProducts(products) {
+        const listElement = document.getElementById("search-list");
+        listElement.innerHTML = "";
+
+        if (!products || products.length === 0) {
+          listElement.innerHTML =
+            "<li style='text-align:center; padding:20px;'>Nenhum produto encontrado.</li>";
+          return;
+        }
+
+        products.forEach((product) => {
+          const li = document.createElement("li");
+          li.className = "product-item";
+
+          const date = new Date(product.issued_at).toLocaleDateString("pt-BR");
+          const price = parseFloat(product.unit_price).toLocaleString("pt-BR", {
+            style: "currency",
+            currency: "BRL",
+          });
+
+          li.innerHTML = `
+            <div class="product-info">
+                <span class="product-name">${product.product_name}</span>
+                <span class="product-gtin">GTIN: ${product.gtin}</span>
+                <span class="product-company">${product.company_name}</span>
+                <span class="product-address">${product.address}</span>
+            </div>
+            <div class="product-meta">
+                <span class="product-price">${price}  <span class="product-unit">${product.unit}</span></span>
+                <span class="product-date">${date}</span>
+            </div>
+          `;
+          listElement.appendChild(li);
+        });
+      }
+
+      function backPage() {
+        window.history.back();
+      }
+    </script>
+  </body>
+</html>

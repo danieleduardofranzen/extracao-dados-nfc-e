@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <link href="../../global/global.index.css" rel="stylesheet" />
+    <link href="./index.css" rel="stylesheet" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QrCodeCam</title>
+  </head>
+  <body>
+    <div id="nav-template"></div>
+    <div id="modal-template"></div>
+    <div id="loader-template"></div>
+
+    <div class="qrcode-cam-content">
+      <div id="raw-camera-template"></div>
+    </div>
+
+    <script src="../../global/rawCamera/global.index.js"></script>
+    <script src="../../global/modal/global.index.js"></script>
+    <script src="../../global/loader/global.index.js"></script>
+    <script src="../../global/nav/global.index.js"></script>
+    <script src="../../global/global.index.js"></script>
+
+    <script>
+      const templates = [
+        {
+          htmlUrl: "../../global/nav/global.index.html",
+          targetId: "nav-template",
+          onLoad: () => globalNavSetTitle("Leia o QR Code da nota"),
+        },
+        {
+          htmlUrl: "../../global/rawCamera/global.index.html",
+          targetId: "raw-camera-template",
+          onLoad: () => {},
+        },
+        {
+          htmlUrl: "../../global/modal/global.index.html",
+          targetId: "modal-template",
+          onLoad: () =>
+            //
+            //
+            //
+            globalStartCamera(async (url) => {
+              let message;
+              let modalCallback;
+              try {
+                globalOpenLoader();
+                const response = await globalCreateNfce(url);
+                message = response.message;
+                modalCallback = () => {
+                  nextPage(response.uuid);
+                };
+              } catch (error) {
+                message = error.message;
+                modalCallback = backPage;
+              } finally {
+                globalCloseLoader();
+              }
+              globalOpenModal({
+                title: "Informativo",
+                text: message,
+                onDeny: () => modalCallback(),
+                showDenyButton: false,
+                onAccept: () => modalCallback(),
+              });
+            }),
+        },
+        {
+          htmlUrl: "../../global/loader/global.index.html",
+          targetId: "loader-template",
+          onLoad: () => {},
+        },
+      ];
+
+      //
+      //
+      //
+      async function loadAll() {
+        await Promise.all(templates.map((t) => globalLoadTemplate(t)));
+        globalShowBody(templates.length);
+      }
+      loadAll();
+
+      //
+      //
+      //
+      function nextPage(uuid) {
+        window.location.href = `../picture/index.html?uuid=${uuid}`;
+      }
+
+      //
+      //
+      //
+      function backPage() {
+        window.history.back();
+      }
+    </script>
+  </body>
+</html>

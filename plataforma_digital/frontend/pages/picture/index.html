@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <link href="../../global/global.index.css" rel="stylesheet" />
+    <link href="./index.css" rel="stylesheet" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Picture</title>
+  </head>
+  <body>
+    <div id="nav-template"></div>
+    <div class="picture-content">
+      <h1>Quer ganhar mais pontos?</h1>
+      <p>
+        Tire uma foto dos itens da nota enviada anteriormente para ajudar outros
+        caçadores de ofertas, como você, a encontrarem produtos com mais
+        facilidade.
+      </p>
+      <h2>O que devo fotografar?</h2>
+      <img src="./takePicture.png" />
+      <button
+        onclick="
+          window.location.href =
+            '../pictureCam/index.html' + window.location.search
+        "
+      >
+        Abrir câmera
+      </button>
+    </div>
+
+    <script src="../../global/nav/global.index.js"></script>
+    <script src="../../global/global.index.js"></script>
+
+    <script>
+      const templates = [
+        {
+          htmlUrl: "../../global/nav/global.index.html",
+          targetId: "nav-template",
+          onLoad: () => globalNavSetTitle("Tire uma foto da nota"),
+        },
+      ];
+
+      //
+      //
+      //
+      async function loadAll() {
+        await Promise.all(templates.map((t) => globalLoadTemplate(t)));
+        globalShowBody(templates.length);
+      }
+      loadAll();
+    </script>
+  </body>
+</html>

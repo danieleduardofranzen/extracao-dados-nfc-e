@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <link href="../../global/global.index.css" rel="stylesheet" />
+    <link href="./index.css" rel="stylesheet" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BarcodeCam</title>
+  </head>
+  <body>
+    <div id="nav-template"></div>
+
+    <div class="barcode-cam-content">
+      <div id="raw-camera-template"></div>
+    </div>
+
+    <script src="../../global/rawCamera/global.index.js"></script>
+    <script src="../../global/nav/global.index.js"></script>
+    <script src="../../global/global.index.js"></script>
+
+    <script>
+      const templates = [
+        {
+          htmlUrl: "../../global/nav/global.index.html",
+          targetId: "nav-template",
+          onLoad: () => globalNavSetTitle("Leia o código do produto"),
+        },
+        {
+          htmlUrl: "../../global/rawCamera/global.index.html",
+          targetId: "raw-camera-template",
+          onLoad: () =>
+            //
+            //
+            //
+            globalStartCamera(null, async (code) => {
+              nextPage(code);
+            }),
+        },
+      ];
+
+      //
+      //
+      //
+      async function loadAll() {
+        await Promise.all(templates.map((t) => globalLoadTemplate(t)));
+        globalShowBody(templates.length);
+      }
+      loadAll();
+
+      //
+      //
+      //
+      function nextPage(filter) {
+        window.location.href = `../search/index.html?filter=${filter}`;
+      }
+
+      //
+      //
+      //
+      function backPage() {
+        window.history.back();
+      }
+    </script>
+  </body>
+</html>

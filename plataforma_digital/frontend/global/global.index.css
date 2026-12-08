@@ -1,0 +1,42 @@
+/* IMPORTA FONTES */
+@import url("https://fonts.googleapis.com/css2?family=Liter&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined");
+
+:root {
+  --box_shadow_1: 0px 3px 5px 0px #00000038;
+  --max_width: 768px;
+  --color_1: #dc4a03;
+  --color_2: #2e8680;
+  --color_3: #333;
+
+  --font_0: 1rem;
+  --font_1: 1.1rem;
+  --font_2: 1.15rem;
+  --font_2_1: 1.25rem;
+  --font_3: 1.4rem;
+}
+
+/* RESET GLOBAL */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* BODY */
+body {
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+
+  font-family: "Liter", sans-serif;
+  font-weight: 400;
+
+  display: none;
+  background-color: whitesmoke;
+}
+
+body.loaded {
+  display: block;
+}

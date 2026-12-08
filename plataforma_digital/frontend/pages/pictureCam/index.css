@@ -1,0 +1,30 @@
+.picture-cam-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 23px;
+
+  align-items: center;
+
+  width: 100%;
+  max-width: var(--max_width);
+  justify-self: center;
+  margin: auto;
+
+  background-color: white;
+  height: calc(100dvh - 60px);
+}
+.picture-cam-content > #raw-camera-template {
+  margin-top: -40px;
+}
+.picture-cam-content > .add_a_photo {
+  color: gainsboro;
+  font-size: 55px;
+  padding: 13px;
+  position: fixed;
+  bottom: 80px;
+  background-color: var(--color_2);
+  border-radius: 50%;
+  box-shadow: var(--box_shadow_1);
+}

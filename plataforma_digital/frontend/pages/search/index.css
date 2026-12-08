@@ -1,0 +1,134 @@
+#search-content {
+  display: flex;
+  flex-direction: column;
+  gap: 23px;
+
+  width: 100%;
+  max-width: var(--max_width);
+  justify-self: center;
+  margin: auto;
+
+  background-color: white;
+  min-height: calc(100dvh - 105px);
+  padding: 10px;
+}
+
+/* search-list */
+#search-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 60px; /* Espaço para não cobrir com o footer fixo */
+}
+
+.product-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+  background-color: #fafafa;
+  border-radius: 8px;
+}
+
+.product-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 70%;
+}
+
+.product-name {
+  font-weight: bold;
+  font-size: 1rem;
+  color: var(--color_3);
+  text-transform: uppercase;
+}
+
+.product-company {
+  font-size: 0.85rem;
+  color: var(--color_2);
+  font-weight: 500;
+}
+
+.product-address {
+  font-size: 0.75rem;
+  color: gray;
+}
+
+.product-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+}
+
+.product-price {
+  font-weight: bold;
+  color: #2ecc71; /* Verde para o preço */
+  font-size: 1.1rem;
+}
+
+.product-unit {
+   font-size: 0.65rem;
+   color: var(--color_2);
+}
+.product-date {
+  font-size: 0.75rem;
+  color: gray;
+}
+
+.product-gtin {
+  font-family: monospace;
+  font-size: 0.7rem;
+  color: #7f8c8d;
+  background-color: #f0f0f0;
+  padding: 2px 6px;
+  border-radius: 4px;
+  width: fit-content;
+  margin-bottom: 2px;
+}
+/*  */
+
+/* footer */
+#search-content > footer {
+  position: fixed;
+  bottom: 0px;
+  width: 100%;
+  background-color: gainsboro;
+
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  padding: 5px;
+  max-width: var(--max_width);
+  align-self: center;
+  justify-self: center;
+  margin: auto;
+}
+#search-content > footer > span {
+  font-size: 32px;
+  color: whitesmoke;
+  background-color: var(--color_2);
+  padding: 1px 8px;
+  border: none;
+  border-radius: 2px;
+  box-shadow: var(--box_shadow_1);
+  cursor: pointer;
+}
+#search-content > footer > input {
+  font-size: 22px;
+  color: var(--color_3);
+  background-color: whitesmoke;
+  padding: 4px;
+  border: none;
+  border-radius: 2px;
+  box-shadow: var(--box_shadow_1);
+  width: 70px;
+  text-align: center;
+}
+/*  */
