@@ -6,9 +6,16 @@ Antes de começar, certifique-se de que o **Docker esteja instalado e em execuç
 
 ## Configuração inicial
 
-Execute o arquivo `setup.py` para iniciar o processo de configuração do ambiente.
+**IMPORTANTE: Antes de executar qualquer etapa da configuração, edite o arquivo `backend/.env` e preencha as seguintes informações:**
 
-Para facilitar a instalação e garantir que os serviços sejam configurados na ordem correta, recomenda-se seguir a sequência abaixo:
+- **Chave da API de OCR:** informe a chave de acesso ao serviço de reconhecimento óptico de caracteres (OCR).
+- **IP do banco de dados:** informe o endereço IP do servidor de banco de dados TiDB.
+
+Essas configurações são obrigatórias para o funcionamento correto da aplicação.
+
+Após preencher o arquivo `.env`, execute o arquivo `setup.py` para iniciar o processo de configuração do ambiente.
+
+Siga rigorosamente a sequência abaixo:
 
 1. **Configurar o nó mestre:** iniciar o PD (Placement Driver), o TiDB e o Adminer.
 2. **Configurar os nós TiKV:** adicionar os nós responsáveis pelo armazenamento dos dados.
@@ -22,6 +29,7 @@ Para facilitar a instalação e garantir que os serviços sejam configurados na 
 
 ## Observações
 
+- O preenchimento do arquivo `backend/.env` é obrigatório e deve ser realizado antes de iniciar a configuração do ambiente.
 - Siga a ordem indicada para evitar problemas de dependência entre os serviços.
 - Verifique se os contêineres foram iniciados corretamente antes de avançar para a próxima etapa.
 - Configure os endereços IP e as portas conforme a infraestrutura utilizada.
